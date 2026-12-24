@@ -1,0 +1,69 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper Functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    // Validation helper for BibliotecaInteligente / SmartLibraryItem
+    function isValidSmartLibraryItem(data) {
+      return data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 200
+        && data.theme is string && data.theme.size() <= 200
+        && data.category is string && data.category.size() <= 100
+        && data.url is string && data.url.size() <= 2000000;
+    }
+
+    // Validation helper for UsuariosColecoes / UserCollection
+    function isValidUserCollection(data) {
+      return data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.theme is string && data.theme.size() <= 200
+        && data.childName is string && data.childName.size() <= 200;
+    }
+
+    // Default Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Biblioteca Inteligente (Módulo 3)
+    match /BibliotecaInteligente/{itemId} {
+      allow read: if true;
+      allow create, update: if isValidId(itemId) && isValidSmartLibraryItem(incoming());
+      allow delete: if isValidId(itemId);
+    }
+
+    match /smart_library_items/{itemId} {
+      allow read: if true;
+      allow create, update: if isValidId(itemId) && isValidSmartLibraryItem(incoming());
+      allow delete: if isValidId(itemId);
+    }
+
+    // Usuários Coleções
+    match /UsuariosColecoes/{collectionId} {
+      allow read: if true;
+      allow create, update: if isValidId(collectionId) && isValidUserCollection(incoming());
+      allow delete: if isValidId(collectionId);
+    }
+
+    match /user_collections/{collectionId} {
+      allow read: if true;
+      allow create, update: if isValidId(collectionId) && isValidUserCollection(incoming());
+      allow delete: if isValidId(collectionId);
+    }
+  }
+}

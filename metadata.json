@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Papelaria Mestra - Design de Embalagens",
+  "description": "Agente Especialista em Design Estrutural e Criação de Arte para Embalagens de Papelaria Personalizada",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

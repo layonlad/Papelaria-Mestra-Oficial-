@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function() {
+        function isExtErr(err, src) {
+          if (!err && !src) return false;
+          var str = '';
+          if (typeof err === 'string') str = err;
+          else if (err && err.message) str = err.message;
+          else { try { str = JSON.stringify(err); } catch(e) { str = String(err); } }
+          str = (str || '').toLowerCase();
+          var srcStr = (src || '').toLowerCase();
+          return str.indexOf('metamask') !== -1 ||
+                 str.indexOf('ethereum') !== -1 ||
+                 str.indexOf('failed to connect') !== -1 ||
+                 str.indexOf('wallet') !== -1 ||
+                 str.indexOf('rpc') !== -1 ||
+                 str.indexOf('web3') !== -1 ||
+                 srcStr.indexOf('chrome-extension:') !== -1 ||
+                 srcStr.indexOf('moz-extension:') !== -1 ||
+                 srcStr.indexOf('metamask') !== -1;
+        }
+        window.addEventListener('unhandledrejection', function(e) {
+          if (isExtErr(e.reason)) {
+            e.preventDefault();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+          }
+        }, true);
+        window.addEventListener('error', function(e) {
+          if (isExtErr(e.message || e.error, e.filename)) {
+            e.preventDefault();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Papelaria Mestra - Design Estrutural e Arte de Embalagem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bebas+Neue&family=Caveat:wght@600;700&family=Chewy&family=Comfortaa:wght@600;700&family=Dancing+Script:wght@600;700&family=Fredoka:wght@500;600;700&family=Lobster&family=Pacifico&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#fcfaf7] text-[#3d3d3d] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

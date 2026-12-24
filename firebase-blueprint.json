@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "BibliotecaInteligente": {
+      "title": "BibliotecaInteligente",
+      "description": "Metadados de elementos gráficos reutilizáveis da Biblioteca Inteligente",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Identificador único do elemento" },
+        "name": { "type": "string", "description": "Nome descritivo do elemento" },
+        "theme": { "type": "string", "description": "Tema (ex: Stitch, Safari, Princesas)" },
+        "category": { "type": "string", "description": "Categoria (Background, Personagem, Flores, Balões, Laços, etc)" },
+        "url": { "type": "string", "description": "URL ou Data URL do elemento em alta resolução" },
+        "palette": { "type": "array", "description": "Paleta de cores associada (#HEX)" },
+        "style": { "type": "string", "description": "Estilo artístico (Aquarela, Vetor, Minimalista, 3D)" },
+        "occasion": { "type": "string", "description": "Ocasião (Aniversário, Batizado, Casamento, Maternidade)" },
+        "tags": { "type": "array", "description": "Palavras-chave para busca inteligente" },
+        "usageCount": { "type": "number", "description": "Contador de utilização pelo motor de aprendizado" },
+        "createdAt": { "type": "string", "description": "Data ISO de criação/salvamento" }
+      },
+      "required": ["id", "name", "theme", "category", "url", "createdAt"]
+    },
+    "UsuariosColecoes": {
+      "title": "UsuariosColecoes",
+      "description": "Configurações de coleções completas geradas pelo Diretor Criativo e Motor de Composição",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Identificador único da coleção" },
+        "userId": { "type": "string", "description": "ID do usuário/ateliê proprietário" },
+        "theme": { "type": "string", "description": "Tema da coleção" },
+        "childName": { "type": "string", "description": "Nome do aniversariante/homenageado" },
+        "childAge": { "type": "string", "description": "Idade do aniversariante" },
+        "palette": { "type": "array", "description": "Paleta de cores da coleção" },
+        "fonts": { "type": "array", "description": "Fontes selecionadas pelo Diretor Criativo" },
+        "style": { "type": "string", "description": "Estilo visual" },
+        "identity": { "type": "object", "description": "Metadados completos retornados pelo Diretor Criativo" },
+        "items": { "type": "array", "description": "Lista de itens mapeados nos templates existentes com seus placeholders" },
+        "createdAt": { "type": "string", "description": "Data ISO de criação" },
+        "updatedAt": { "type": "string", "description": "Data ISO da última modificação" }
+      },
+      "required": ["id", "theme", "childName", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/BibliotecaInteligente/{itemId}": {
+      "schema": "BibliotecaInteligente",
+      "description": "Coleção de elementos gráficos da Biblioteca Inteligente"
+    },
+    "/UsuariosColecoes/{collectionId}": {
+      "schema": "UsuariosColecoes",
+      "description": "Coleção de projetos e coleções completas salvas no ateliê"
+    },
+    "/smart_library_items/{itemId}": {
+      "schema": "BibliotecaInteligente",
+      "description": "Alias para elementos gráficos da Biblioteca Inteligente"
+    },
+    "/user_collections/{collectionId}": {
+      "schema": "UsuariosColecoes",
+      "description": "Alias para coleções de projetos e coleções completas dos usuários"
+    }
+  }
+}
